@@ -3408,7 +3408,10 @@ function normalizeData(data){
     Array.isArray(data.returns)
       ? data.returns
       : [];
-
+ result.activityLog =
+  Array.isArray(data.activityLog)
+    ? data.activityLog
+    : [];
   return result;
 }
 
