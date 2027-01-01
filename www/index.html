@@ -4050,17 +4050,25 @@ function deleteInvoice(id){
     return;
   }
 
-  const before = appData.invoices.length;
+  const deletedInvoice = appData.invoices.find(
+    invoice => String(invoice.id) === String(id)
+  );
+
+  if(!deletedInvoice){
+    showToast("لم يتم العثور على الفاتورة", "error");
+    return;
+  }
 
   appData.invoices =
     appData.invoices.filter(
       invoice => String(invoice.id) !== String(id)
     );
 
-  if(appData.invoices.length === before){
-    showToast("لم يتم العثور على الفاتورة", "error");
-    return;
-  }
+  logActivity(
+    "حذف",
+    "فاتورة",
+    deletedInvoice
+  );
 
   saveLocal();
   renderAll();
