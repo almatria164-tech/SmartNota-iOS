@@ -4597,7 +4597,11 @@ function saveReturn(){
   }else{
     appData.returns.push(item);
   }
-
+  logActivity(
+    index >= 0 ? "تعديل" : "إنشاء",
+    "مرتجع",
+    item
+  );
   closeModal("returnModal");
 
   saveEverything();
