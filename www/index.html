@@ -3738,7 +3738,9 @@ function deleteCustomer(id){
     showToast("العميل غير موجود", "error");
     return;
   }
-
+const deletedCustomer = appData.customers.find(
+  customer => String(customer.id) === String(id)
+);
   appData.customers =
     appData.customers.filter(
       customer => String(customer.id) !== String(id)
