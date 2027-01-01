@@ -4341,10 +4341,25 @@ function deleteReceipt(id){
     return;
   }
 
+  const deletedReceipt = appData.receipts.find(
+    x => String(x.id) === String(id)
+  );
+
+  if(!deletedReceipt){
+    showToast("لم يتم العثور على السند", "error");
+    return;
+  }
+
   appData.receipts =
     appData.receipts.filter(
-      x=>x.id!==id
+      x => String(x.id) !== String(id)
     );
+
+  logActivity(
+    "حذف",
+    "سند قبض",
+    deletedReceipt
+  );
 
   saveEverything();
 
