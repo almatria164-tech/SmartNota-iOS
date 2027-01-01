@@ -4308,7 +4308,11 @@ function saveReceipt(){
   }else{
     appData.receipts.push(item);
   }
-
+  logActivity(
+    index >= 0 ? "تعديل" : "إنشاء",
+    "سند قبض",
+    item
+  );
   closeModal("receiptModal");
 
   saveEverything();
