@@ -3432,7 +3432,34 @@ function getLocalDataKey(){
     return "smartNotaData_guest";
   }
 }
+function logActivity(action, entity, item){
+  if(!Array.isArray(appData.activityLog)){
+    appData.activityLog = [];
+  }
 
+  const customer = appData.customers.find(
+    x => x.id === item.customerId
+  );
+
+  appData.activityLog.push({
+    id: uid("activity"),
+    action: action,
+    entity: entity,
+    entityId: item.id || "",
+    timestamp: Date.now(),
+    number: item.number || "",
+    customerName: customer ? customer.name : "",
+    amount: Number(item.amount || item.total || 0),
+    date: item.date || "",
+    paymentMethod: item.paymentMethod || "",
+    notes: item.notes || ""
+  });
+
+  if(appData.activityLog.length > 2000){
+    appData.activityLog =
+      appData.activityLog.slice(-2000);
+  }
+}
 function saveLocal(){
   try{
     localStorage.setItem(getLocalDataKey(), JSON.stringify(appData));
