@@ -5269,12 +5269,13 @@ function renderReport(){
     <div class="panel">
 
       <div class="panel-head">
-        <h3 class="panel-title">
-        ${escapeHtml(tr("reportTitle"))}
-- ${escapeHtml(from || to || "")}
-${from && to && from !== to
-  ? " → " + escapeHtml(to)
-  : ""}
+            <h3 class="panel-title">
+          ${escapeHtml(tr("reportTitle"))}
+          - ${escapeHtml(from || to || "")}
+          ${from && to && from !== to
+            ? " → " + escapeHtml(to)
+            : ""}
+        </h3>
       </div>
 
       <div class="panel-body">
