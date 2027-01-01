@@ -3743,7 +3743,11 @@ function deleteCustomer(id){
     appData.customers.filter(
       customer => String(customer.id) !== String(id)
     );
-
+  logActivity(
+    "حذف",
+    "عميل",
+    deletedCustomer
+  );
   saveEverything();
 
   renderCustomers();
