@@ -4645,10 +4645,25 @@ function deleteReturn(id){
     return;
   }
 
+  const deletedReturn = appData.returns.find(
+    x => String(x.id) === String(id)
+  );
+
+  if(!deletedReturn){
+    showToast("لم يتم العثور على المرتجع", "error");
+    return;
+  }
+
   appData.returns =
     appData.returns.filter(
-      x=>x.id!==id
+      x => String(x.id) !== String(id)
     );
+
+  logActivity(
+    "حذف",
+    "مرتجع",
+    deletedReturn
+  );
 
   saveEverything();
 
