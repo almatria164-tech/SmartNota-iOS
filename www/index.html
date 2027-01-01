@@ -3706,7 +3706,11 @@ function saveCustomer(){
   }else{
     appData.customers.push(item);
   }
-
+  logActivity(
+    index >= 0 ? "تعديل" : "إنشاء",
+    "عميل",
+    item
+  );
   closeModal("customerModal");
 
   saveEverything();
