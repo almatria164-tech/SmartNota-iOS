@@ -5420,6 +5420,8 @@ function renderReport(){
                     <td>${escapeHtml(item.customerName || "-")}</td>
                     <td>${escapeHtml(item.number || "-")}</td>
                     <td>${money(item.amount || 0)}</td>
+                    <td>${escapeHtml(item.paymentMethod || "-")}</td>
+                    <td>${escapeHtml(item.notes || "-")}</td>
                   </tr>
                 `).join("")
                 ||
