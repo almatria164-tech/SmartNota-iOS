@@ -5207,7 +5207,19 @@ function renderReport(){
         String(x.date)>=start &&
         String(x.date)<=end
     );
+  const activities =
+    (appData.activityLog || [])
+      .filter(item => {
+        const d = new Date(item.timestamp);
 
+        const day =
+          d.getFullYear() + "-" +
+          String(d.getMonth() + 1).padStart(2, "0") + "-" +
+          String(d.getDate()).padStart(2, "0");
+
+        return day >= start && day <= end;
+      })
+      .sort((a, b) => b.timestamp - a.timestamp);
   const sales =
     invoices.reduce(
       (sum,x)=>
