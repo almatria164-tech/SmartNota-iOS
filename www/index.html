@@ -5390,7 +5390,43 @@ function renderReport(){
           </table>
 
         </div>
+        <div class="table-wrap" style="margin-top:20px">
 
+          <h3>سجل العمليات اليومية</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>الوقت</th>
+                <th>الإجراء</th>
+                <th>النوع</th>
+                <th>العميل</th>
+                <th>الرقم</th>
+                <th>المبلغ</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${
+                activities.map(item => `
+                  <tr>
+                    <td>
+                      ${new Date(item.timestamp).toLocaleTimeString()}
+                    </td>
+                    <td>${escapeHtml(item.action || "-")}</td>
+                    <td>${escapeHtml(item.entity || "-")}</td>
+                    <td>${escapeHtml(item.customerName || "-")}</td>
+                    <td>${escapeHtml(item.number || "-")}</td>
+                    <td>${money(item.amount || 0)}</td>
+                  </tr>
+                `).join("")
+                ||
+                '<tr><td colspan="6">لا توجد عمليات في هذا التاريخ</td></tr>'
+              }
+            </tbody>
+          </table>
+
+        </div>
       </div>
 
     </div>
